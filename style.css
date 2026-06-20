@@ -243,7 +243,7 @@ button .fas {
 }
 
 /* Messages */
-#greeting {
+.feedback {
   font-weight: 500;
   font-size: 18px;
   padding: 16px 20px;
@@ -251,6 +251,12 @@ button .fas {
   color: #333;
   margin-bottom: 15px;
   display: none;
+}
+
+#celebration {
+  font-size: 20px;
+  padding: 0 20px;
+  padding-bottom: 20px;
 }
 
 .success-message {
@@ -346,6 +352,14 @@ select {
   font-size: 15px;
   font-weight: 500;
   color: #475569;
+}
+
+.team-members {
+  font-size: 14px;
+  color: #475569;
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
 }
 
 /* Mobile responsive */

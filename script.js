@@ -44,12 +44,34 @@ form.addEventListener("submit", function (e){
     greetingMessage.style.display = "block"; // make the greeting message visible
     greetingMessage.textContent = message; // display the greeting message on the page
 
+    // add the attendee to the team's member list
+    const teamMembersList = document.getElementById(team + "MembersList");
+    const memberItem = document.createElement("li");
+    memberItem.textContent = name;
+    memberItem.id = team + "Member" + (teamMembersList.children.length + 1); // set the ID of the new member item
+    teamMembersList.appendChild(memberItem);
+
+    // show a celebration message when the check-in goal is reached
+    if (count === maxCount) {
+        // check which team has the most members
+        let maxMembers = 0;
+        let winningTeam = "";
+
+        // Iterate through each team's member count
+        for (let i = 1; i <= 3; i++) {
+            if (teamCounter) {
+                const memberCount = parseInt(teamCounter.textContent);
+                if (memberCount > maxMembers) {
+                    maxMembers = memberCount;
+                    winningTeam = teamName;
+                }
+            }
+        }
+
+        const celebrationMessage = document.getElementById("celebration");
+        celebrationMessage.style.display = "block"; // make the celebration message visible
+        celebrationMessage.textContent = `🎉 Congratulations! The check-in goal has been reached! The winning team is ${winningTeam} with ${maxMembers} members.`; // display the celebration message on the page
+    }
+
     form.reset(); // reset the form for the next attendee
 })
-
-/* 
-to do:
-- update the attendee count on the page
-- update the progress bar visually
-- display the greeting message on the page instead of console
-*/
